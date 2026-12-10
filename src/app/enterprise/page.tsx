@@ -31,12 +31,8 @@ export default function EnterprisePage() {
 
         <div className="stripe-guide-frame stripe-guide-rails-dark px-4 py-[76px] sm:py-[104px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-[36px] sm:text-[48px] font-light leading-[1.06] tracking-[-0.025em]">
-              Agile pharmaceutical infrastructure for{" "}
-              <span className="bg-gradient-to-r from-[#f15822] via-[#fb923c] to-[#facc15] bg-clip-text text-transparent font-normal">
-                enterprise
-              </span>{" "}
-              marketers.
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.06] tracking-[-0.03em]">
+              Manufacturing and licensing for enterprise pharma brands.
             </h1>
             <p className="text-[16.5px] text-[#a3b5d6] leading-[1.55] max-w-[520px]">
               Through its core Principal-to-Principal (P2P) business model, Orbit Lifescience caters to the day-to-day manufacturing and innovation needs of over 60 major national and multinational pharmaceutical companies.
@@ -62,7 +58,7 @@ export default function EnterprisePage() {
                 key={c.title}
                 className="p-5 rounded-[8px] bg-[#121c44] border border-white/10 space-y-2.5 shadow-lg"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#92adff]">
+                <div className="flex items-center justify-between text-[11px] tabular-nums text-[#92adff]">
                   <span>{c.tag}</span>
                   <span className="text-[#f6a36c]">{c.stat}</span>
                 </div>
@@ -77,8 +73,8 @@ export default function EnterprisePage() {
       {/* Enterprise Partner Logo Grid */}
       <section className="bg-white border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-10">
-          <div className="text-center text-[12.5px] font-mono uppercase tracking-wider text-[#64748d] mb-6">
-            Trusted across India&apos;s leading pharmaceutical ecosystems
+          <div className="text-center text-[12.5px] eyebrow text-[#64748d] mb-6">
+            Trusted by India&apos;s leading pharma companies
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 items-center">
             {ORBIT_PARTNER_LOGOS.slice(0, 8).map((p) => (
@@ -101,7 +97,7 @@ export default function EnterprisePage() {
             {
               eyebrow: "Principal-to-Principal (P2P) Scale",
               title: "Launch high-margin therapeutic brands without plant capex",
-              copy: "Orbit manages raw material qualification, formulation R&D, WHO-GMP tableting/encapsulation, blister artwork, and compendial release—giving your marketing divisions speed-to-market across West, South, and North India.",
+              copy: "Orbit manages raw material qualification, formulation R&D, WHO-GMP tableting/encapsulation, blister artwork, and compendial release, giving your marketing divisions speed-to-market across West, South, and North India.",
               metric: "40 / 100",
               metricCaption: "ORG IMS Top-100 Indian Pharma companies partnered with Orbit",
               img: edition.media.enterpriseCases[0],
@@ -110,7 +106,7 @@ export default function EnterprisePage() {
             {
               eyebrow: "Differentiated Lifecycle Management",
               title: "Defend prescription share with Novel Drug Delivery Systems",
-              copy: "Upgrade mature molecules into clinician-preferred formats—including chamber-isolated Smart-Cap liquids, flash-dissolve edible films, liposomal hematinics, and Proyurveda™ synbiotics.",
+              copy: "Upgrade mature molecules into clinician-preferred formats, including chamber-isolated Smart-Cap liquids, flash-dissolve edible films, liposomal hematinics, and Proyurveda™ synbiotics.",
               metric: "37",
               metricCaption: "Novel formulations & medical devices registered by Orbit",
               img: edition.media.enterpriseCases[1],
@@ -124,7 +120,7 @@ export default function EnterprisePage() {
               <div className="lg:col-span-8 bg-white rounded-[10px] border border-[#e5edf5] overflow-hidden grid grid-cols-1 md:grid-cols-12">
                 <div className="md:col-span-7 p-7 sm:p-9 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <div className="text-[12px] font-mono uppercase tracking-wider text-[#533afd]">
+                    <div className="text-[12px] eyebrow text-[#533afd]">
                       {pillar.eyebrow}
                     </div>
                     <h3 className="text-[23px] font-normal text-[#061b31] leading-[1.2]">

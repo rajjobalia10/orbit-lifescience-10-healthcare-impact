@@ -22,21 +22,15 @@ export default function FormulationPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] sm:py-[96px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff1eb] text-[#d94814] text-[12.5px] font-medium">
-                <span>Formulating Hope</span>
-                <span>•</span>
-                <span>12 Therapeutic Verticals</span>
-              </div>
-              <h1 className="text-[34px] sm:text-[46px] font-light leading-[1.08] tracking-[-0.024em] text-[#061b31]">
-                <strong className="font-normal">
-                  300+ finished formulations engineered for clinical efficacy.
-                </strong>{" "}
-                <span className="text-[#64748d]">
-                  Spanning Generics, OTC, Biologicals, and Novel Fixed-Dose Combinations.
-                </span>
-              </h1>
+              <div className="eyebrow text-[#533afd]">Formulations</div>
+              <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+300+ finished formulations.
+</h1>
+<p className="mt-5 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.5] text-[#50617a]">
+Spanning Generics, OTC, Biologicals, and Novel Fixed-Dose Combinations.
+</p>
               <p className="text-[16.5px] text-[#50617a] leading-[1.55] max-w-[600px]">
-                Orbit Lifescience manufactures over 350 unique commercial brands for 60+ major national and multinational pharmaceutical companies—including 40 of the ORG IMS Top-100 Indian Pharma leaders.
+                Orbit Lifescience manufactures over 350 unique commercial brands for 60+ major national and multinational pharmaceutical companies, including 40 of the ORG IMS Top-100 Indian Pharma leaders.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <StripeButton href="/contact" variant="primary">
@@ -81,11 +75,11 @@ export default function FormulationPage() {
       <section id="segments" className="bg-[#f8fafd]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px]">
           <div className="max-w-[700px] mb-12">
-            <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#533afd] mb-2">
-              12 Therapeutic Segments
+            <div className="text-[12.5px] eyebrow text-[#533afd] mb-2">
+              12 therapy areas
             </div>
             <h2 className="text-[28px] sm:text-[34px] font-normal text-[#061b31] tracking-[-0.018em]">
-              Market-ready dosage forms for domestic P2P &amp; international exports
+              Dosage forms for P2P and export
             </h2>
           </div>
 
@@ -97,7 +91,7 @@ export default function FormulationPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#f5f5ff] text-[#533afd]">
+                    <span className="tabular-nums text-[11px] px-2.5 py-0.5 rounded bg-[#f5f5ff] text-[#533afd]">
                       {seg.code}
                     </span>
                     <span className="text-[12px] font-medium text-[#15803d]">

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { HoverArrow } from "./StripePrimitives";
 import { ORBIT_BRAND } from "@/data/orbitMasterData";
 import { getActiveEdition } from "@/data/siteEditions";
@@ -183,7 +184,7 @@ export default function Header() {
       >
         <div className="max-w-[1264px] mx-auto h-full px-4 flex items-center justify-between">
           {/* Left: Authentic Orbit Lifescience Logo + Stripe-style Nav triggers */}
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-5 xl:gap-7">
             <Link
               href="/"
               className="inline-flex items-center py-1.5 transition-opacity hover:opacity-80 shrink-0"
@@ -213,10 +214,8 @@ export default function Header() {
                     aria-expanded={isOpen}
                     onMouseEnter={() => setOpenMenu(item.key)}
                     onClick={() => setOpenMenu(isOpen ? null : item.key)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] text-[15px] transition-colors cursor-pointer ${
-                      isOpen
-                        ? "text-[#061b31] font-medium"
-                        : "text-[#061b31] font-normal hover:text-[#50617a]"
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full whitespace-nowrap text-[15px] font-normal text-[#061b31] transition-colors duration-150 cursor-pointer ${
+                      isOpen ? "bg-[#061b31]/[0.06]" : "hover:bg-[#061b31]/[0.04]"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -242,7 +241,7 @@ export default function Header() {
               <Link
                 href="/leadership"
                 onMouseEnter={() => setOpenMenu(null)}
-                className="inline-flex items-center px-3.5 py-2 rounded-[4px] text-[15px] font-normal text-[#061b31] hover:text-[#50617a] transition-colors"
+                className="hidden xl:inline-flex items-center px-3 py-2 rounded-full whitespace-nowrap text-[15px] font-normal text-[#061b31] hover:bg-[#061b31]/[0.04] transition-colors duration-150"
               >
                 Leadership
               </Link>
@@ -250,7 +249,7 @@ export default function Header() {
               <Link
                 href="/pricing"
                 onMouseEnter={() => setOpenMenu(null)}
-                className="inline-flex items-center px-3.5 py-2 rounded-[4px] text-[15px] font-normal text-[#061b31] hover:text-[#50617a] transition-colors"
+                className="hidden xl:inline-flex items-center px-3 py-2 rounded-full whitespace-nowrap text-[15px] font-normal text-[#061b31] hover:bg-[#061b31]/[0.04] transition-colors duration-150"
               >
                 Licensing Models
               </Link>
@@ -261,13 +260,13 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-2.5">
             <Link
               href="/api"
-              className="inline-flex items-center justify-center h-[36px] px-[15px] rounded-[4px] bg-white border border-[#e5edf5] text-[14px] font-medium text-[#533afd] shadow-[0_1px_2px_rgba(6,27,49,0.05)] hover:border-[#d6d9fc] hover:text-[#2e2b8c] transition-all"
+              className="btn hidden xl:inline-flex items-center justify-center whitespace-nowrap h-[36px] px-[16px] rounded-full bg-white/80 border border-[#d4dee9] text-[14px] font-medium text-[#061b31] hover:border-[#95a4ba] hover:bg-white"
             >
-              API Catalog
+              API catalogue
             </Link>
             <Link
               href="/contact"
-              className="stripe-arrow-trigger inline-flex items-center justify-center h-[36px] px-[15px] rounded-[4px] bg-[#533afd] text-white text-[14px] font-medium hover:bg-[#4032c8] transition-colors shadow-[0_1px_2px_rgba(6,27,49,0.08)]"
+              className="btn stripe-arrow-trigger inline-flex items-center justify-center whitespace-nowrap h-[36px] pl-[16px] pr-[14px] rounded-full bg-[#533afd] text-white text-[14px] font-medium hover:bg-[#4032c8]"
             >
               <span>Partner with us</span>
               <HoverArrow />
@@ -280,16 +279,16 @@ export default function Header() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden inline-flex items-center justify-center w-[42px] h-[36px] rounded-[4px] bg-white border border-[#e5edf5] text-[#533afd] shadow-sm cursor-pointer"
+            className="lg:hidden icon-btn"
           >
-            {mobileOpen ? "✕" : "☰"}
+            {mobileOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
           </button>
         </div>
 
         {/* Desktop Mega-Dropdown */}
         {openMenu && (
           <div className="hidden lg:block absolute left-0 right-0 top-[71px] z-50 px-4">
-            <div className="max-w-[1262px] mx-auto bg-white rounded-[8px] border border-[#e5edf5] shadow-[0_30px_60px_-12px_rgba(6,27,49,0.16),0_18px_36px_-18px_rgba(0,0,0,0.12)] overflow-hidden">
+            <div className="menu-in max-w-[1262px] mx-auto bg-white rounded-[12px] border border-[#e5edf5] shadow-[0_50px_100px_-20px_rgba(50,50,93,0.25),0_30px_60px_-30px_rgba(0,0,0,0.3)] overflow-hidden">
               {openMenu === "products" && (
                 <div className="grid grid-cols-12">
                   <div className="col-span-9 p-8 flex flex-col justify-between">
@@ -310,7 +309,7 @@ export default function Header() {
                                   onClick={() => setOpenMenu(null)}
                                   className="group block"
                                 >
-                                  <div className="text-[14px] font-medium text-[#533afd] group-hover:text-[#2e2b8c]">
+                                  <div className="text-[14px] font-medium text-[#061b31] group-hover:text-[#533afd] transition-colors">
                                     {it.title}
                                   </div>
                                   <div className="text-[13px] text-[#50617a] leading-[1.35] mt-0.5">
@@ -329,35 +328,32 @@ export default function Header() {
                         onClick={() => setOpenMenu(null)}
                         className="stripe-arrow-trigger inline-flex items-center text-[14px] font-medium text-[#533afd] hover:text-[#2e2b8c]"
                       >
-                        <span>Explore all 300+ Orbit products</span>
+                        <span>All products</span>
                         <HoverArrow />
                       </Link>
-                      <span className="text-[12.5px] text-[#64748d]">
-                        {edition.editionBadge}
-                      </span>
                     </div>
                   </div>
 
                   <div className="col-span-3 bg-[#f8fafd] border-l border-[#eef2f7] p-7 flex flex-col justify-between">
                     <div>
                       <div className="text-[13px] font-medium text-[#061b31] mb-3">
-                        Orbit Highlights
+                        Highlights
                       </div>
                       <ul className="space-y-3 text-[13.5px]">
                         <li>
-                          <Link href="/enterprise" onClick={() => setOpenMenu(null)} className="font-medium text-[#533afd] hover:text-[#2e2b8c]">
+                          <Link href="/enterprise" onClick={() => setOpenMenu(null)} className="font-medium text-[#061b31] hover:text-[#533afd] transition-colors">
                             P2P Brand Manufacturing
                           </Link>
                           <div className="text-[12.5px] text-[#50617a]">350+ client brands</div>
                         </li>
                         <li>
-                          <Link href="/operations" onClick={() => setOpenMenu(null)} className="font-medium text-[#533afd] hover:text-[#2e2b8c]">
+                          <Link href="/operations" onClick={() => setOpenMenu(null)} className="font-medium text-[#061b31] hover:text-[#533afd] transition-colors">
                             WHO-GMP Facilities
                           </Link>
                           <div className="text-[12.5px] text-[#50617a]">44 export countries</div>
                         </li>
                         <li>
-                          <Link href="/csr" onClick={() => setOpenMenu(null)} className="font-medium text-[#533afd] hover:text-[#2e2b8c]">
+                          <Link href="/csr" onClick={() => setOpenMenu(null)} className="font-medium text-[#061b31] hover:text-[#533afd] transition-colors">
                             CSR & Dharampur Seva
                           </Link>
                           <div className="text-[12.5px] text-[#50617a]">Hospitals & Woman Care</div>
@@ -368,7 +364,7 @@ export default function Header() {
                     <Link
                       href="/contact"
                       onClick={() => setOpenMenu(null)}
-                      className="group mt-6 block bg-white rounded-[6px] border border-[#e5edf5] overflow-hidden hover:shadow-md transition-shadow"
+                      className="group card-lift mt-6 block bg-white rounded-[10px] border border-[#e5edf5] overflow-hidden"
                     >
                       <div className="h-[78px] w-full overflow-hidden bg-[#0a1128]">
                         <img
@@ -379,10 +375,10 @@ export default function Header() {
                       </div>
                       <div className="p-3.5">
                         <div className="text-[13px] font-medium text-[#061b31]">
-                          Orbit Mumbai Licensing Desk
+                          Talk to our Mumbai team
                         </div>
                         <p className="text-[12px] text-[#50617a] leading-[1.4] mt-1">
-                          Connect with our Opera House headquarters for P2P, API, or In-Licensing dossiers.
+                          Dossiers, samples and commercial terms for P2P, APIs or in-licensing.
                         </p>
                         <div className="stripe-arrow-trigger inline-flex items-center text-[12.5px] font-medium text-[#533afd] mt-2">
                           <span>Request dossier</span>
@@ -407,7 +403,7 @@ export default function Header() {
                             <Link
                               href={it.href}
                               onClick={() => setOpenMenu(null)}
-                              className="text-[14px] font-medium text-[#533afd] hover:text-[#2e2b8c]"
+                              className="text-[14px] text-[#061b31] hover:text-[#533afd] transition-colors"
                             >
                               {it.title}
                             </Link>
@@ -434,7 +430,7 @@ export default function Header() {
                               onClick={() => setOpenMenu(null)}
                               className="group block"
                             >
-                              <div className="text-[14px] font-medium text-[#533afd] group-hover:text-[#2e2b8c]">
+                              <div className="text-[14px] font-medium text-[#061b31] group-hover:text-[#533afd] transition-colors">
                                 {it.title}
                               </div>
                               {"desc" in it && it.desc && (
@@ -464,7 +460,7 @@ export default function Header() {
                             <Link
                               href={it.href}
                               onClick={() => setOpenMenu(null)}
-                              className="text-[14px] font-medium text-[#533afd] hover:text-[#2e2b8c]"
+                              className="text-[14px] text-[#061b31] hover:text-[#533afd] transition-colors"
                             >
                               {it.title}
                             </Link>

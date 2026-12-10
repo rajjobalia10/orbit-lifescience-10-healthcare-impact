@@ -21,11 +21,11 @@ export default function CustomersPage() {
       <section id="overview" className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-6">
-            <h1 className="text-[34px] sm:text-[44px] font-normal leading-[1.1] tracking-[-0.022em] text-[#061b31]">
-              Trusted by 100+ pharmaceutical leaders across India and the world.
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.1] tracking-[-0.03em] text-[#061b31]">
+              Trusted by 100+ pharma companies in India and abroad.
             </h1>
             <p className="text-[16px] text-[#50617a] leading-[1.55]">
-              Forty of the ORG IMS Top-100 Indian Pharmaceutical Companies—alongside global health innovators in 44 countries—partner with Orbit Lifescience for P2P manufacturing, GMP APIs, and novel product licensing.
+              Forty of the ORG IMS Top-100 Indian Pharmaceutical Companies, alongside global health innovators in 44 countries, partner with Orbit Lifescience for P2P manufacturing, GMP APIs, and novel product licensing.
             </p>
             <div className="flex flex-wrap gap-3">
               <StripeButton href="/contact" variant="primary">
@@ -90,7 +90,7 @@ export default function CustomersPage() {
       <section id="logos" className="bg-white border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px]">
           <h2 className="text-[24px] font-normal text-[#061b31] mb-8">
-            Our pharmaceutical partner ecosystem
+            Some of our partners
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">
             {ORBIT_PARTNER_LOGOS.map((p) => (
@@ -130,7 +130,7 @@ export default function CustomersPage() {
               key={cs.title}
               className="bg-white rounded-[10px] border border-[#e5edf5] p-8 space-y-4"
             >
-              <span className="text-[11.5px] font-mono uppercase tracking-wider text-[#533afd]">
+              <span className="text-[11.5px] eyebrow text-[#533afd]">
                 {cs.category}
               </span>
               <h3 className="text-[21px] font-normal text-[#061b31] leading-snug">

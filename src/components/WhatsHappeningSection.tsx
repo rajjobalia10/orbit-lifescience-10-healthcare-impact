@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { StripeButton, StripeLink } from "./StripePrimitives";
+import { ChevronLeft, ChevronRight, Scale, LayoutGrid } from "lucide-react";
+import { StripeButton, StripeLink, IconButton } from "./StripePrimitives";
 import { getActiveEdition } from "@/data/siteEditions";
 
 export default function WhatsHappeningSection() {
@@ -22,47 +23,37 @@ export default function WhatsHappeningSection() {
       <div className="stripe-guide-frame stripe-guide-rails px-4 pt-[88px] sm:pt-[112px] pb-[76px]">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <h2 className="text-[30px] sm:text-[38px] leading-[1.1] tracking-[-0.02em] font-normal text-[#061b31]">
+            <h2 className="text-[30px] sm:text-[38px] lg:text-[44px] leading-[1.1] tracking-[-0.025em] font-normal text-[#061b31]">
               What&apos;s happening
             </h2>
-            <p className="text-[26px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] font-light text-[#64748d] mt-0.5">
-              Latest launches &amp; milestones from Orbit Lifescience.
+            <p className="mt-3 text-[17px] sm:text-[18px] leading-[1.5] text-[#50617a]">
+              Recent launches and news from Orbit Lifescience.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() => setActiveIndex((i) => (i - 1 + total) % total)}
-              className="w-[40px] h-[40px] rounded-[4px] bg-[#e8e9ff] text-[#533afd] hover:bg-[#d6d9fc] inline-flex items-center justify-center cursor-pointer"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => setActiveIndex((i) => (i + 1) % total)}
-              className="w-[40px] h-[40px] rounded-[4px] bg-[#e8e9ff] text-[#533afd] hover:bg-[#d6d9fc] inline-flex items-center justify-center cursor-pointer"
-            >
-              →
-            </button>
+            <IconButton label="Previous" onClick={() => setActiveIndex((i) => (i - 1 + total) % total)}>
+              <ChevronLeft size={18} strokeWidth={1.75} />
+            </IconButton>
+            <IconButton label="Next" onClick={() => setActiveIndex((i) => (i + 1) % total)}>
+              <ChevronRight size={18} strokeWidth={1.75} />
+            </IconButton>
           </div>
         </div>
 
         <div className="flex items-stretch gap-3 h-[300px] sm:h-[420px] lg:h-[450px]">
           <a
             href={activeSlide.href}
-            className="group relative flex-1 min-w-0 rounded-[8px] overflow-hidden bg-[#1e32a8] shadow-sm"
+            className="group relative flex-1 min-w-0 rounded-[12px] overflow-hidden bg-[#e5edf5]"
           >
             <img
               src={edition.media.happeningsDeck[activeIndex]}
               alt={activeSlide.title}
               className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.015]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-            <div className="absolute left-6 bottom-6 right-6 flex items-center justify-between">
-              <span className="px-3 py-1 rounded bg-white/95 text-[#061b31] font-medium text-[13px] shadow">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+            <div className="absolute left-6 bottom-6">
+              <span className="px-3 py-1.5 rounded-full bg-white text-[#061b31] font-medium text-[13px]">
                 {activeSlide.badge}
               </span>
             </div>
@@ -83,7 +74,7 @@ export default function WhatsHappeningSection() {
                   type="button"
                   aria-label={`Show ${slides[slideIdx].title}`}
                   onClick={() => setActiveIndex(slideIdx)}
-                  className={`${widths[pos] || "w-[10px]"} h-full rounded-[6px] overflow-hidden relative cursor-pointer transition-all duration-300 hover:opacity-90`}
+                  className={`${widths[pos] || "w-[10px]"} h-full rounded-[10px] overflow-hidden relative cursor-pointer transition-all duration-300 opacity-80 hover:opacity-100`}
                 >
                   <img
                     src={edition.media.happeningsDeck[slideIdx]}
@@ -119,32 +110,25 @@ export default function WhatsHappeningSection() {
       <div className="border-t border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px]">
           <div className="mb-10">
-            <h3 className="text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.018em] font-normal text-[#061b31]">
-              Scientific compendium
+            <h3 className="text-[26px] sm:text-[32px] leading-[1.15] tracking-[-0.02em] font-normal text-[#061b31]">
+              From the library
             </h3>
-            <p className="text-[24px] sm:text-[30px] leading-[1.18] tracking-[-0.018em] font-light text-[#64748d]">
-              Therapeutic outcomes start with rigorous formulation science.
+            <p className="mt-2 text-[17px] leading-[1.5] text-[#50617a]">
+              Technical papers and clinical notes from our formulation team.
             </p>
           </div>
 
-          <div className="relative rounded-[10px] bg-[#f8fafd] border border-[#eef2f7] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="relative rounded-[16px] bg-[#f8fafd] border border-[#eef2f7] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-5 bg-[#29363b] p-8 sm:p-10 flex items-center justify-center min-h-[320px]">
               <div className="w-full max-w-[320px] rounded-[8px] overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.4)] border border-white/15 bg-white">
                 <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
                     src={edition.media.publicationFeature}
-                    alt={edition.monographTitle}
+                    alt=""
                     className="w-full h-full object-cover object-center"
                   />
                 </div>
-                <div className="p-4 bg-white">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#f15822]">
-                    ORBIT SCIENTIFIC LIBRARY
-                  </div>
-                  <div className="text-[13px] font-semibold text-[#061b31] mt-1 leading-snug">
-                    {edition.monographTitle}
-                  </div>
-                </div>
+
               </div>
             </div>
 
@@ -162,25 +146,24 @@ export default function WhatsHappeningSection() {
 
               <div className="mt-7 pt-6 border-t border-[#e5edf5]">
                 <p className="text-[13px] text-[#64748d] max-w-[460px] leading-[1.45]">
-                  Explore technical catalogues and clinical insights published by
-                  Orbit Lifescience:
+                  More from Orbit Lifescience:
                 </p>
 
                 <div className="mt-3.5 flex flex-wrap items-center gap-3">
                   <a
                     href="/api"
-                    className="inline-flex items-center gap-2.5 h-[40px] px-4 rounded-[6px] bg-white border border-[#e5edf5] hover:border-[#bac8da] text-[13.5px] font-medium text-[#061b31] shadow-sm transition-colors"
+                    className="btn inline-flex items-center gap-2.5 h-[38px] px-4 rounded-full bg-white border border-[#d4dee9] hover:border-[#95a4ba] text-[14px] font-medium text-[#061b31]"
                   >
                     <span className="w-2 h-2 rounded-full bg-[#f15822]" />
-                    <span>41-Class API Dossier</span>
+                    <span>API catalogue</span>
                   </a>
 
                   <a
                     href="/health-hub"
-                    className="inline-flex items-center gap-2.5 h-[40px] px-4 rounded-[6px] bg-white border border-[#e5edf5] hover:border-[#bac8da] text-[13.5px] font-medium text-[#061b31] shadow-sm transition-colors"
+                    className="btn inline-flex items-center gap-2.5 h-[38px] px-4 rounded-full bg-white border border-[#d4dee9] hover:border-[#95a4ba] text-[14px] font-medium text-[#061b31]"
                   >
                     <span className="w-2 h-2 rounded-full bg-[#533afd]" />
-                    <span>Orbit Health Hub</span>
+                    <span>Health Hub</span>
                   </a>
                 </div>
               </div>
@@ -195,7 +178,7 @@ export default function WhatsHappeningSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-4">
               <h2 className="text-[28px] sm:text-[34px] font-normal text-[#061b31] tracking-[-0.02em] leading-[1.15]">
-                Ready to scale with {edition.siteTitle.split("|")[0].trim()}?
+                Ready to talk?
               </h2>
               <p className="max-w-[460px] text-[16px] text-[#50617a] leading-[1.5]">
                 {edition.enterpriseSectionCopy}
@@ -208,31 +191,27 @@ export default function WhatsHappeningSection() {
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="w-[38px] h-[38px] rounded-[6px] border border-[#e5edf5] bg-white text-[#533afd] flex items-center justify-center font-mono text-[13px] font-bold">
-                P2P
-              </div>
+              <Scale size={24} strokeWidth={1.5} className="text-[#533afd]" />
               <h3 className="text-[15px] font-medium text-[#061b31]">
-                Commercial &amp; Licensing Models
+                Commercial models
               </h3>
               <p className="text-[14px] text-[#50617a] leading-[1.48]">
-                Transparent P2P transfer pricing, exclusive territory licensing,
-                and export supply structures.
+                P2P transfer pricing, exclusive territory licensing and export
+                supply terms.
               </p>
-              <StripeLink href="/pricing">Licensing details</StripeLink>
+              <StripeLink href="/pricing">See the models</StripeLink>
             </div>
 
             <div className="lg:col-span-3 space-y-3">
-              <div className="w-[38px] h-[38px] rounded-[6px] border border-[#e5edf5] bg-white text-[#533afd] flex items-center justify-center font-mono text-[13px] font-bold">
-                300+
-              </div>
+              <LayoutGrid size={24} strokeWidth={1.5} className="text-[#533afd]" />
               <h3 className="text-[15px] font-medium text-[#061b31]">
-                Explore Therapeutic Portfolios
+                Product portfolio
               </h3>
               <p className="text-[14px] text-[#50617a] leading-[1.48]">
-                Browse 41 API classes, 12 finished formulation segments, and 37
-                registered novel assets.
+                41 API classes, 12 formulation segments and 37 registered
+                novel products.
               </p>
-              <StripeLink href="/in-licensing">View product suite</StripeLink>
+              <StripeLink href="/in-licensing">Browse products</StripeLink>
             </div>
           </div>
         </div>

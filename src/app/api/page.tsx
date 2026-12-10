@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import React from "react";
 import { SubpageShell, SubpageBottomCta } from "@/components/SubpageShell";
 import { StripeButton } from "@/components/StripePrimitives";
@@ -23,19 +24,13 @@ export default function ApiPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] sm:py-[96px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5f5ff] text-[#533afd] text-[12.5px] font-medium">
-                <span>Orbit Impex &amp; Orbit Lifescience</span>
-                <span>•</span>
-                <span>WHO-GMP Bulk Actives</span>
-              </div>
-              <h1 className="text-[34px] sm:text-[46px] font-light leading-[1.08] tracking-[-0.024em] text-[#061b31]">
-                <strong className="font-normal">
-                  Next-Gen GMP APIs delivering health and supply certainty.
-                </strong>{" "}
-                <span className="text-[#64748d]">
-                  Comprehensive bulk active portfolio across 41 acute and chronic therapy classes.
-                </span>
-              </h1>
+              <div className="eyebrow text-[#533afd]">APIs</div>
+              <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+GMP APIs you can count on.
+</h1>
+<p className="mt-5 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.5] text-[#50617a]">
+Comprehensive bulk active portfolio across 41 acute and chronic therapy classes.
+</p>
               <p className="text-[16.5px] text-[#50617a] leading-[1.55] max-w-[600px]">
                 Established in 2000, Orbit Impex and Orbit Lifescience supply high-purity Active Pharmaceutical Ingredients and advanced intermediates to 152+ formulation companies across 44 regulated and emerging countries.
               </p>
@@ -60,7 +55,7 @@ export default function ApiPage() {
                 </div>
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-mono text-[#533afd] font-semibold">
+                    <span className="tabular-nums text-[#533afd] font-semibold">
                       PHARMACOPOEIA GRADES
                     </span>
                     <span className="px-2 py-0.5 rounded bg-[#dcfce7] text-[#15803d] font-medium">
@@ -97,8 +92,8 @@ export default function ApiPage() {
       <section id="catalog" className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px]">
           <div className="max-w-[680px] mb-10">
-            <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#533afd] mb-2">
-              Complete API Compendium
+            <div className="text-[12.5px] eyebrow text-[#533afd] mb-2">
+              API catalogue
             </div>
             <h2 className="text-[28px] sm:text-[34px] font-normal text-[#061b31] tracking-[-0.018em]">
               Active Pharmaceutical Ingredients by therapeutic segment
@@ -130,7 +125,7 @@ export default function ApiPage() {
                           {item.grade}
                         </span>
                       </td>
-                      <td className="py-4 px-5 font-mono text-[12.5px] text-[#533afd] whitespace-nowrap">
+                      <td className="py-4 px-5 tabular-nums text-[12.5px] text-[#533afd] whitespace-nowrap">
                         {item.pharmacopoeia}
                       </td>
                     </tr>
@@ -146,17 +141,17 @@ export default function ApiPage() {
       <section id="qa" className="bg-[#0a1128] text-white">
         <div className="stripe-guide-frame stripe-guide-rails-dark px-4 py-[76px] sm:py-[92px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="text-[12px] font-mono uppercase tracking-wider text-[#92adff]">
-              Analytical &amp; Regulatory Package
+            <div className="text-[12px] eyebrow text-[#92adff]">
+              Documentation
             </div>
             <h2 className="text-[28px] sm:text-[34px] font-light leading-[1.15]">
-              Every drum backed by full analytical traceability.
+              Every drum is fully traceable.
             </h2>
             <ul className="space-y-2.5 text-[14.5px] text-[#c0cee6]">
-              <li>✓ High-Performance Liquid Chromatography (HPLC) &amp; GC residual solvent reports</li>
-              <li>✓ ICH Q3A/Q3C/Q3D elemental &amp; genotoxic impurity compliance</li>
-              <li>✓ Micronized &amp; compacted grades tailored to client tableting specs</li>
-              <li>✓ Dedicated sea &amp; air cold-chain export dispatch from Mumbai</li>
+              <li className="flex gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" /><span>High-Performance Liquid Chromatography (HPLC) &amp; GC residual solvent reports</span></li>
+              <li className="flex gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" /><span>ICH Q3A/Q3C/Q3D elemental &amp; genotoxic impurity compliance</span></li>
+              <li className="flex gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" /><span>Micronized &amp; compacted grades tailored to client tableting specs</span></li>
+              <li className="flex gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" /><span>Dedicated sea &amp; air cold-chain export dispatch from Mumbai</span></li>
             </ul>
           </div>
           <div className="lg:col-span-6">

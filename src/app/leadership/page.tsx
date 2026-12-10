@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import React from "react";
 import { SubpageShell, SubpageBottomCta } from "@/components/SubpageShell";
 import { ORBIT_DIRECTORS } from "@/data/orbitMasterData";
@@ -18,8 +19,8 @@ export default function LeadershipPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] sm:py-[92px]">
           <div className="max-w-[760px] space-y-4">
             <div className="h-[3px] w-20 bg-gradient-to-r from-[#f15822] to-[#533afd]" />
-            <h1 className="text-[36px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.022em] text-[#061b31]">
-              Leadership driving Orbit Lifescience.
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+              Leadership
             </h1>
             <p className="text-[16.5px] text-[#50617a] leading-[1.55]">
               Orbit Lifescience prides itself not only on innovative products,
@@ -51,7 +52,7 @@ export default function LeadershipPage() {
                     {dir.name}
                   </h2>
                   <div className="text-[15px] font-medium text-[#533afd] mt-0.5">
-                    {dir.title} — {dir.roleFocus}
+                    {dir.title} · {dir.roleFocus}
                   </div>
                 </div>
 
@@ -63,9 +64,10 @@ export default function LeadershipPage() {
                   {dir.highlights.map((h) => (
                     <li
                       key={h}
-                      className="p-3 rounded-[6px] bg-[#f8fafd] border border-[#eef2f7] text-[12.5px] text-[#061b31] leading-[1.4]"
+                      className="p-3 rounded-[10px] bg-[#f8fafd] border border-[#eef2f7] text-[13px] text-[#061b31] leading-[1.4] flex gap-2"
                     >
-                      ✓ {h}
+                      <Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" />
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>

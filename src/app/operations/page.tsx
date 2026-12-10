@@ -10,7 +10,7 @@ const OPERATIONAL_PILLARS = [
   },
   {
     title: "Standardized Quality Control SOPs",
-    desc: "Harmonized compendial testing protocols across USP, BP, EP, and IP monographs—covering HPLC assay, related substances, dissolution kinetics, and microbial limits.",
+    desc: "Harmonized compendial testing protocols across USP, BP, EP, and IP monographs, covering HPLC assay, related substances, dissolution kinetics, and microbial limits.",
   },
   {
     title: "Trained & Dedicated Safety Teams",
@@ -46,17 +46,15 @@ export default function OperationsPage() {
       <section id="scale" className="bg-white border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#533afd]">
-              Orbiting Excellence in Operations
+            <div className="text-[12.5px] eyebrow text-[#533afd]">
+              Operations
             </div>
-            <h1 className="text-[34px] sm:text-[46px] font-light leading-[1.08] tracking-[-0.024em] text-[#061b31]">
-              <strong className="font-normal">
-                Next-Gen manufacturing and quality control operations.
-              </strong>{" "}
-              <span className="text-[#64748d]">
-                Delivering complex GMP APIs and 300+ finished dosage formulations.
-              </span>
-            </h1>
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+Manufacturing and quality control.
+</h1>
+<p className="mt-5 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.5] text-[#50617a]">
+Delivering complex GMP APIs and 300+ finished dosage formulations.
+</p>
             <p className="text-[16px] text-[#50617a] leading-[1.55] max-w-[600px]">
               Orbit&apos;s skilled technical experts and WHO-GMP approved facilities enable consistent, right-first-time pharmaceutical production for 152+ corporate partners across India and 44 export nations.
             </p>
@@ -82,7 +80,7 @@ export default function OperationsPage() {
       <section id="pillars" className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px]">
           <h2 className="text-[28px] sm:text-[34px] font-normal text-[#061b31] mb-10">
-            Six pillars of Orbit&apos;s operational scale
+            How we run our operations
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {OPERATIONAL_PILLARS.map((p, i) => (
@@ -90,7 +88,7 @@ export default function OperationsPage() {
                 key={p.title}
                 className="bg-white rounded-[8px] border border-[#e5edf5] p-7 space-y-3"
               >
-                <div className="w-8 h-8 rounded-[6px] bg-[#e8e9ff] text-[#533afd] font-mono text-[12px] font-bold flex items-center justify-center">
+                <div className="w-8 h-8 rounded-[6px] bg-[#e8e9ff] text-[#533afd] tabular-nums text-[12px] font-bold flex items-center justify-center">
                   0{i + 1}
                 </div>
                 <h3 className="text-[18px] font-medium text-[#061b31]">
@@ -108,11 +106,11 @@ export default function OperationsPage() {
       <section id="global" className="bg-[#0a1128] text-white">
         <div className="stripe-guide-frame stripe-guide-rails-dark px-4 py-[76px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <div className="text-[12px] font-mono uppercase tracking-wider text-[#92adff]">
-              Global Export Footprint
+            <div className="text-[12px] eyebrow text-[#92adff]">
+              Exports
             </div>
             <h2 className="text-[28px] sm:text-[34px] font-light">
-              Supplying 44 countries from our Mumbai operational nerve center.
+              Supplying 44 countries from Mumbai.
             </h2>
             <p className="text-[15px] text-[#a3b5d6] leading-[1.55]">
               With established backward-integrated raw-material networks and multimodal air/sea logistics out of Nhava Sheva and Mumbai International Cargo Terminal, Orbit ensures reliable lead times across Asia, CIS, LATAM, MENA, Africa, and Europe.
