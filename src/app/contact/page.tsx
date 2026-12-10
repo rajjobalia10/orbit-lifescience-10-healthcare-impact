@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import React, { useState } from "react";
 import Link from "next/link";
 import { HoverArrow } from "@/components/StripePrimitives";
@@ -38,22 +39,22 @@ export default function ContactPage() {
           </Link>
           <Link
             href="/in-licensing"
-            className="h-[36px] px-4 rounded-[4px] border border-[#e5edf5] bg-white text-[13.5px] font-medium text-[#533afd] inline-flex items-center hover:border-[#bac8da]"
+            className="btn h-[36px] px-4 rounded-full border border-[#e5edf5] bg-white text-[13.5px] font-medium text-[#533afd] inline-flex items-center hover:border-[#bac8da]"
           >
-            Browse 300+ Products
+            Browse products
           </Link>
         </div>
       </header>
 
       {/* Centered Elevated 3-Step Multi-Step Wizard Card */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-14">
-        <div className="w-full max-w-[640px] bg-white rounded-[10px] border border-[#e5edf5] shadow-[0_30px_70px_-15px_rgba(6,27,49,0.16)] overflow-hidden">
+        <div className="w-full max-w-[640px] bg-white rounded-[16px] border border-[#e5edf5] shadow-[0_50px_100px_-20px_rgba(50,50,93,0.25),0_30px_60px_-30px_rgba(0,0,0,0.3)] overflow-hidden">
           {/* 3-Step Progress Stepper */}
           <div className="grid grid-cols-3 border-b border-[#eef2f7] text-[13px] font-medium">
             {[
               { n: 1, label: "1. Work email" },
               { n: 2, label: "2. Partnership scope" },
-              { n: 3, label: "3. Confirmation" },
+              { n: 3, label: "3. Send" },
             ].map((s) => {
               const active = step === s.n;
               const done = step > s.n;
@@ -68,7 +69,7 @@ export default function ContactPage() {
                       : "border-transparent text-[#7d8ba4]"
                   }`}
                 >
-                  {done ? "✓ " : ""}
+                  
                   {s.label}
                 </div>
               );
@@ -86,10 +87,10 @@ export default function ContactPage() {
               >
                 <div>
                   <h1 className="text-[26px] sm:text-[30px] font-normal text-[#061b31] tracking-[-0.018em]">
-                    Let&apos;s connect you with the right Orbit desk
+                    Talk to our team
                   </h1>
                   <p className="text-[15px] text-[#64748d] mt-1">
-                    Share a few quick details for P2P manufacturing, In-Licensing, or GMP APIs.
+                    Tell us a little about your company and what you need.
                   </p>
                 </div>
 
@@ -104,7 +105,7 @@ export default function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@pharma-company.com"
-                      className="sm:col-span-8 h-[46px] px-3.5 rounded-[4px] border border-[#d4dee9] text-[14.5px] focus:outline-none focus:border-[#533afd] focus:ring-2 focus:ring-[#533afd]/20"
+                      className="sm:col-span-8 h-[46px] px-3.5 rounded-[8px] border border-[#d4dee9] text-[14.5px] focus:outline-none focus:border-[#533afd] focus:ring-2 focus:ring-[#533afd]/20"
                     />
                   </div>
 
@@ -115,7 +116,7 @@ export default function ContactPage() {
                     <select
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      className="sm:col-span-8 h-[46px] px-3.5 rounded-[4px] border border-[#d4dee9] bg-white text-[14.5px] focus:outline-none focus:border-[#533afd]"
+                      className="sm:col-span-8 h-[46px] px-3.5 rounded-[8px] border border-[#d4dee9] bg-white text-[14.5px] focus:outline-none focus:border-[#533afd]"
                     >
                       <option>India</option>
                       <option>European Union</option>
@@ -132,7 +133,7 @@ export default function ContactPage() {
                 <div className="pt-2 flex justify-end">
                   <button
                     type="submit"
-                    className="stripe-arrow-trigger h-[46px] px-6 rounded-[4px] bg-[#533afd] hover:bg-[#4032c8] text-white text-[15px] font-medium inline-flex items-center cursor-pointer"
+                    className="btn stripe-arrow-trigger h-[46px] px-6 rounded-full bg-[#533afd] hover:bg-[#4032c8] text-white text-[15px] font-medium inline-flex items-center cursor-pointer"
                   >
                     <span>Continue</span>
                     <HoverArrow />
@@ -145,42 +146,52 @@ export default function ContactPage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  const subject = `Enquiry: ${interest} (${company})`;
+                  const body = [
+                    `Company: ${company}`,
+                    `Email: ${email}`,
+                    `Country: ${country}`,
+                    `Area: ${interest}`,
+                    "",
+                    notes,
+                  ].join("\n");
+                  window.location.href = `mailto:${ORBIT_BRAND.emailClient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                   setStep(3);
                 }}
                 className="space-y-5"
               >
                 <div>
                   <h2 className="text-[24px] font-normal text-[#061b31]">
-                    Tell us about your therapeutic requirements
+                    What are you looking for?
                   </h2>
                   <p className="text-[14px] text-[#64748d] mt-0.5">
-                    Routed directly to Opera House, Mumbai ({ORBIT_BRAND.emailClient}).
+                    This opens an email to {ORBIT_BRAND.emailClient} with your details filled in.
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-[13.5px] font-medium text-[#061b31] mb-1">
-                      Company / Organization Name
+                      Company
                     </label>
                     <input
                       type="text"
                       required
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Your Pharmaceutical / Healthcare Organization"
-                      className="w-full h-[44px] px-3.5 rounded-[4px] border border-[#d4dee9] text-[14px]"
+                      placeholder="Company name"
+                      className="w-full h-[44px] px-3.5 rounded-[8px] border border-[#d4dee9] text-[14px]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[13.5px] font-medium text-[#061b31] mb-1">
-                      Primary Partnership Area
+                      Area of interest
                     </label>
                     <select
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
-                      className="w-full h-[44px] px-3.5 rounded-[4px] border border-[#d4dee9] bg-white text-[14px]"
+                      className="w-full h-[44px] px-3.5 rounded-[8px] border border-[#d4dee9] bg-white text-[14px]"
                     >
                       <option>Principal-to-Principal (P2P) Manufacturing</option>
                       <option>In-Licensing &amp; Novel Drug Delivery (NDDS)</option>
@@ -192,14 +203,14 @@ export default function ContactPage() {
 
                   <div>
                     <label className="block text-[13.5px] font-medium text-[#061b31] mb-1">
-                      Molecules, Therapeutic Lines, or Target Markets
+                      Details (optional)
                     </label>
                     <textarea
                       rows={3}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Specify molecules, dosage forms, or required dossier format..."
-                      className="w-full p-3.5 rounded-[4px] border border-[#d4dee9] text-[14px]"
+                      className="w-full p-3.5 rounded-[8px] border border-[#d4dee9] text-[14px]"
                     />
                   </div>
                 </div>
@@ -210,13 +221,13 @@ export default function ContactPage() {
                     onClick={() => setStep(1)}
                     className="text-[14px] text-[#50617a] hover:text-[#061b31] cursor-pointer"
                   >
-                    ← Back
+                    Back
                   </button>
                   <button
                     type="submit"
-                    className="stripe-arrow-trigger h-[46px] px-6 rounded-[4px] bg-[#533afd] hover:bg-[#4032c8] text-white text-[15px] font-medium inline-flex items-center cursor-pointer"
+                    className="btn stripe-arrow-trigger h-[46px] px-6 rounded-full bg-[#533afd] hover:bg-[#4032c8] text-white text-[15px] font-medium inline-flex items-center cursor-pointer"
                   >
-                    <span>Submit inquiry</span>
+                    <span>Write email</span>
                     <HoverArrow />
                   </button>
                 </div>
@@ -225,23 +236,26 @@ export default function ContactPage() {
 
             {step === 3 && (
               <div className="space-y-5 text-center py-4">
-                <div className="w-12 h-12 rounded-full bg-[#dcfce7] text-[#15803d] text-[22px] font-bold flex items-center justify-center mx-auto">
-                  ✓
+                <div className="w-12 h-12 rounded-full bg-[#dcfce7] text-[#15803d] flex items-center justify-center mx-auto">
+                  <Check size={22} strokeWidth={2.25} />
                 </div>
                 <h2 className="text-[26px] font-normal text-[#061b31]">
-                  Inquiry received by Orbit Mumbai HQ
+                  Your email is ready to send
                 </h2>
                 <p className="text-[15px] text-[#50617a] leading-[1.55] max-w-[460px] mx-auto">
-                  Thank you, <strong className="text-[#061b31]">{company || email}</strong>. Our{" "}
-                  <strong className="text-[#061b31]">{interest}</strong> desk for{" "}
-                  <strong className="text-[#061b31]">{country}</strong> will respond promptly.
+                  Your email app should have opened with the message filled in. If it
+                  didn&apos;t, write to{" "}
+                  <a href={`mailto:${ORBIT_BRAND.emailClient}`} className="text-[#533afd] font-medium hover:underline">
+                    {ORBIT_BRAND.emailClient}
+                  </a>{" "}
+                  or call {ORBIT_BRAND.phones[0]}.
                 </p>
                 <div className="pt-2">
                   <Link
                     href="/"
-                    className="inline-flex items-center justify-center h-[42px] px-5 rounded-[4px] bg-[#533afd] text-white text-[14px] font-medium"
+                    className="btn inline-flex items-center justify-center h-[42px] px-5 rounded-full bg-[#533afd] text-white text-[14px] font-medium"
                   >
-                    Return to Homepage
+                    Back to home
                   </Link>
                 </div>
               </div>
@@ -251,11 +265,11 @@ export default function ContactPage() {
           {/* Direct Mumbai HQ Coordinates Footer Strip inside Card */}
           <div className="px-8 py-5 bg-[#f8fafd] border-t border-[#eef2f7] text-[12.5px] text-[#50617a] space-y-1">
             <div className="font-medium text-[#061b31]">
-              {ORBIT_BRAND.legalName} — Corporate Office
+              {ORBIT_BRAND.legalName}, corporate office
             </div>
             <div>{ORBIT_BRAND.hqAddress}</div>
             <div>
-              Phone: {ORBIT_BRAND.phones.join(" • ")} | Email:{" "}
+              {ORBIT_BRAND.phones[0]} ·{" "}
               <a
                 href={`mailto:${ORBIT_BRAND.emailClient}`}
                 className="text-[#533afd] font-medium"

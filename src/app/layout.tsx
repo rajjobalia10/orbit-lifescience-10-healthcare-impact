@@ -8,7 +8,7 @@ const edition = getActiveEdition();
 export const metadata: Metadata = {
   title: edition.siteTitle,
   description:
-    "Orbit Lifescience Pvt. Ltd. — Pioneer in Delivering Health Outcomes. WHO-GMP Active Pharmaceutical Ingredients (APIs), 300+ Finished Formulations, Novel Drug Delivery Systems (NDDS), Principal-to-Principal (P2P) manufacturing, and cross-border In-Licensing across 44 countries.",
+    "Orbit Lifescience Pvt. Ltd., Mumbai. WHO-GMP Active Pharmaceutical Ingredients (APIs), 300+ Finished Formulations, Novel Drug Delivery Systems (NDDS), Principal-to-Principal (P2P) manufacturing, and cross-border In-Licensing across 44 countries.",
   icons: {
     icon: [{ url: ORBIT_BRAND.favicon, type: "image/png" }],
     apple: [{ url: ORBIT_BRAND.favicon }],

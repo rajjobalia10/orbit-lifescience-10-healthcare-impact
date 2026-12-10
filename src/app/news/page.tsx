@@ -22,7 +22,7 @@ export default function NewsPage() {
             <span className="px-2.5 py-1 rounded bg-[#e8e9ff] text-[#533afd] text-[12px] font-medium">
               Featured Press Release
             </span>
-            <h1 className="text-[32px] sm:text-[42px] font-normal leading-[1.12] text-[#061b31]">
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.12] text-[#061b31]">
               Orbit continues to expand its product portfolio with the addition of 20+ new products.
             </h1>
             <p className="text-[15.5px] text-[#50617a] leading-[1.55]">
@@ -50,7 +50,7 @@ export default function NewsPage() {
               className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1 max-w-[760px]">
-                <span className="text-[11.5px] font-mono uppercase tracking-wider text-[#533afd]">
+                <span className="text-[11.5px] eyebrow text-[#533afd]">
                   {n.badge}
                 </span>
                 <h2 className="text-[19px] font-medium text-[#061b31]">

@@ -22,21 +22,15 @@ export default function InLicensingPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] sm:py-[96px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5f5ff] text-[#533afd] text-[12.5px] font-medium">
-                <span>Orbit&apos;s Unique Product Collection</span>
-                <span>•</span>
-                <span>10 Specialty Verticals</span>
-              </div>
-              <h1 className="text-[34px] sm:text-[46px] font-light leading-[1.08] tracking-[-0.024em] text-[#061b31]">
-                <strong className="font-normal">
-                  Differentiated in-licensed therapies &amp; novel drug delivery systems.
-                </strong>{" "}
-                <span className="text-[#64748d]">
-                  Adding health and smiles across Gynecology, Dermatology, Nutraceuticals, Devices, and Proyurveda™.
-                </span>
-              </h1>
+              <div className="eyebrow text-[#533afd]">In-licensing</div>
+              <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+In-licensed products and novel drug delivery.
+</h1>
+<p className="mt-5 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.5] text-[#50617a]">
+Adding health and smiles across Gynecology, Dermatology, Nutraceuticals, Devices, and Proyurveda™.
+</p>
               <p className="text-[16.5px] text-[#50617a] leading-[1.55] max-w-[600px]">
-                Orbit scouts, registers, and scales patented international formulations—including Smart-Cap probiotics, liposomal minerals, oral thin films, iontophoretic patches, and CE medical devices—for commercialization across India and 44 export nations.
+                Orbit scouts, registers, and scales patented international formulations, including Smart-Cap probiotics, liposomal minerals, oral thin films, iontophoretic patches, and CE medical devices, for commercialization across India and 44 export nations.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <StripeButton href="/contact" variant="primary">
@@ -58,7 +52,7 @@ export default function InLicensingPage() {
                   />
                 </div>
                 <div className="p-5 space-y-2">
-                  <div className="text-[12px] font-mono text-[#533afd] font-semibold">
+                  <div className="text-[12px] tabular-nums text-[#533afd] font-semibold">
                     37 NOVEL PRODUCTS REGISTERED
                   </div>
                   <p className="text-[13.5px] text-[#50617a] leading-[1.45]">
@@ -76,7 +70,7 @@ export default function InLicensingPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px]">
           <div className="max-w-[720px] mb-12">
             <h2 className="text-[28px] sm:text-[34px] font-normal text-[#061b31] tracking-[-0.018em]">
-              Explore Orbit&apos;s ready-to-commercialize specialty product collection
+              Products ready to launch under your brand
             </h2>
           </div>
 
@@ -101,7 +95,7 @@ export default function InLicensingPage() {
                   </div>
 
                   <div className="p-6">
-                    <div className="text-[11.5px] font-mono uppercase tracking-wider text-[#64748d] mb-3">
+                    <div className="text-[11.5px] eyebrow text-[#64748d] mb-3">
                       Flagship Registered Products ({cat.products.length})
                     </div>
                     <div className="flex flex-wrap gap-2">

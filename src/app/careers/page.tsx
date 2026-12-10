@@ -4,10 +4,10 @@ import { StripeButton } from "@/components/StripePrimitives";
 import { ORBIT_BRAND } from "@/data/orbitMasterData";
 
 const OPEN_ROLES = [
-  { role: "Manager — International Business Development & In-Licensing", dept: "Global Licensing", loc: "Opera House, Mumbai" },
-  { role: "Senior Executive — Quality Assurance & WHO-GMP Audits", dept: "Operations & QA", loc: "Mumbai / Manufacturing Hubs" },
-  { role: "Formulation Scientist — Novel Drug Delivery Systems (NDDS)", dept: "R&D & Tech Transfer", loc: "Mumbai" },
-  { role: "Key Account Manager — Principal-to-Principal (P2P) Alliances", dept: "Enterprise Sales", loc: "Mumbai" },
+  { role: "Manager, International Business Development & In-Licensing", dept: "Global Licensing", loc: "Opera House, Mumbai" },
+  { role: "Senior Executive, Quality Assurance & WHO-GMP Audits", dept: "Operations & QA", loc: "Mumbai / Manufacturing Hubs" },
+  { role: "Formulation Scientist, Novel Drug Delivery Systems (NDDS)", dept: "R&D & Tech Transfer", loc: "Mumbai" },
+  { role: "Key Account Manager, Principal-to-Principal (P2P) Alliances", dept: "Enterprise Sales", loc: "Mumbai" },
 ];
 
 export default function CareersPage() {
@@ -23,11 +23,11 @@ export default function CareersPage() {
     >
       <section id="culture" className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] max-w-[820px] space-y-5">
-          <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#533afd]">
-            Build Your Career With Orbit
+          <div className="text-[12.5px] eyebrow text-[#533afd]">
+            Careers
           </div>
-          <h1 className="text-[36px] sm:text-[46px] font-normal leading-[1.1] text-[#061b31]">
-            An organization built by people who believe in excellence.
+          <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.1] text-[#061b31]">
+            Build your career at Orbit.
           </h1>
           <p className="text-[16px] text-[#50617a] leading-[1.58]">
             When you work at Orbit Lifescience, you join an efficiency-driven team focused on delivering real health outcomes while giving every individual a stress-free, creative environment to realize their full potential. Passion, commitment, and continuous learning define who we hire.
@@ -54,7 +54,7 @@ export default function CareersPage() {
                     {r.role}
                   </div>
                   <div className="text-[13.5px] text-[#64748d] mt-0.5">
-                    {r.dept} • {r.loc}
+                    {r.dept} · {r.loc}
                   </div>
                 </div>
                 <StripeButton

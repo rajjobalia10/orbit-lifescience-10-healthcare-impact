@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus, Check } from "lucide-react";
 import React, { useState } from "react";
 import { SubpageShell, SubpageBottomCta } from "@/components/SubpageShell";
 import { StripeButton } from "@/components/StripePrimitives";
@@ -10,7 +11,7 @@ const COMMERCIAL_MODELS = [
     accent: "from-[#533afd] to-[#a855f7]",
     desc: "Turnkey commercial batch manufacturing across Orbit's 300+ validated formulations under your own brand trademark, complete with stability & COA.",
     metric: "350+ Brands",
-    sub: "Flexible MOQs • Rapid 90-day tech-transfer",
+    sub: "Flexible MOQs, 90-day tech transfer",
     href: "/contact",
   },
   {
@@ -74,17 +75,15 @@ export default function PricingPage() {
       {/* Exact Stripe /in/pricing Centered Two-Tone Hero */}
       <section className="bg-white border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[100px] text-center">
-          <h1 className="max-w-[900px] mx-auto text-[34px] sm:text-[48px] font-light leading-[1.08] tracking-[-0.024em]">
-            <strong className="font-normal text-[#061b31]">
-              Commercial models tailored to your pharmaceutical growth.
-            </strong>{" "}
-            <span className="text-[#64748d]">
-              Partner via P2P brand manufacturing, exclusive in-licensing, or bulk GMP API supply.
-            </span>
-          </h1>
+          <h1 className="max-w-[900px] mx-auto text-[38px] sm:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-[#061b31]">
+Commercial models that fit how you work.
+</h1>
+<p className="mt-5 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.5] text-[#50617a] mx-auto">
+Partner via P2P brand manufacturing, exclusive in-licensing, or bulk GMP API supply.
+</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <StripeButton href="/contact" variant="primary">
-              Request Commercial Term-Sheet
+              Request terms
             </StripeButton>
             <StripeButton href="/in-licensing" variant="secondary" arrow={false}>
               Explore 300+ Products
@@ -98,19 +97,16 @@ export default function PricingPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] space-y-5">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-[26px] sm:text-[30px] font-normal text-[#061b31]">
-              Four flexible partnership structures
+              Four ways to partner
             </h2>
           </div>
 
           {COMMERCIAL_MODELS.map((m) => (
             <div
               key={m.name}
-              className="relative rounded-[8px] border border-[#e5edf5] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-[0_2px_8px_rgba(6,27,49,0.03)]"
+              className="relative rounded-[12px] border border-[#e5edf5] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12"
             >
-              <div
-                className={`absolute left-0 top-0 bottom-0 w-[8px] bg-gradient-to-b ${m.accent}`}
-              />
-              <div className="lg:col-span-8 p-7 sm:p-9 pl-9 sm:pl-11 space-y-4">
+              <div className="lg:col-span-8 p-7 sm:p-9 space-y-4">
                 <h3 className="text-[21px] font-medium text-[#061b31]">{m.name}</h3>
                 <p className="text-[15px] text-[#50617a] leading-[1.5] max-w-[640px]">
                   {m.desc}
@@ -139,8 +135,8 @@ export default function PricingPage() {
             className="mt-8 rounded-[8px] border border-[#d6d9fc] bg-[#f5f5ff]/60 p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-7 space-y-3">
-              <div className="text-[12px] font-mono uppercase tracking-wider text-[#533afd]">
-                Multi-Brand Enterprise Alliances
+              <div className="eyebrow text-[#533afd]">
+                Enterprise
               </div>
               <h3 className="text-[22px] font-medium text-[#061b31]">
                 Custom portfolio &amp; M&amp;A structuring with Orbit Financial Capital
@@ -150,10 +146,10 @@ export default function PricingPage() {
               </p>
             </div>
             <div className="lg:col-span-5 grid grid-cols-2 gap-3 text-[13.5px] text-[#061b31]">
-              <div>✓ Dedicated capacity blocks</div>
-              <div>✓ Multi-SKU volume tiers</div>
-              <div>✓ Territory exclusivity</div>
-              <div>✓ Co-development R&amp;D</div>
+              <div className="flex items-center gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0" />Dedicated capacity blocks</div>
+              <div className="flex items-center gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0" />Multi-SKU volume tiers</div>
+              <div className="flex items-center gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0" />Territory exclusivity</div>
+              <div className="flex items-center gap-2"><Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0" />Co-development R&amp;D</div>
             </div>
           </div>
         </div>
@@ -164,14 +160,14 @@ export default function PricingPage() {
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px] grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <h2 className="text-[26px] sm:text-[30px] font-normal text-[#061b31] leading-[1.15]">
-              Frequently asked questions.
+              Frequently asked questions
             </h2>
-            <p className="text-[20px] font-light text-[#64748d] mt-1">
+            <p className="text-[17px] text-[#50617a] mt-2">
               Learn more about partnering with Orbit.
             </p>
           </div>
 
-          <div className="lg:col-span-8 border-t border-dashed border-[#d4dee9] divide-y divide-dashed divide-[#d4dee9]">
+          <div className="lg:col-span-8 border-t border-[#d4dee9] divide-y divide-[#d4dee9]">
             {FAQS.map((item, idx) => {
               const open = openFaq === idx;
               return (
@@ -184,8 +180,8 @@ export default function PricingPage() {
                     <span className="text-[16.5px] font-medium text-[#061b31]">
                       {item.q}
                     </span>
-                    <span className="w-[30px] h-[30px] rounded bg-[#e8e9ff] text-[#533afd] inline-flex items-center justify-center shrink-0">
-                      {open ? "−" : "+"}
+                    <span className={`icon-btn !w-[32px] !h-[32px] shrink-0 transition-transform duration-200 ${open ? "rotate-45" : ""}`} aria-hidden="true">
+                      <Plus size={16} strokeWidth={1.75} />
                     </span>
                   </button>
                   {open && (

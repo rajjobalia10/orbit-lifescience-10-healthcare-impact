@@ -13,7 +13,7 @@ const ARTICLES = [
     category: "Cardiovascular & CNS Health",
     title: "How mood and depression influence recovery in cardiovascular disease",
     summary:
-      "Clinical literature demonstrates an intimate physiological link between post-cardiac mood disorders, heart-rate variability, and long-term adherence—underscoring integrated cardio-neurological care.",
+      "Clinical literature demonstrates an intimate physiological link between post-cardiac mood disorders, heart-rate variability, and long-term adherence, underscoring integrated cardio-neurological care.",
   },
   {
     category: "Pharmaceutical Supply Chain",
@@ -38,11 +38,11 @@ export default function HealthHubPage() {
     >
       <section className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[72px] max-w-[780px]">
-          <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#533afd] mb-2">
+          <div className="text-[12.5px] eyebrow text-[#533afd] mb-2">
             Orbit Health Hub
           </div>
-          <h1 className="text-[36px] sm:text-[46px] font-normal leading-[1.1] text-[#061b31]">
-            Evidence-backed perspectives on clinical care and pharmaceutical innovation.
+          <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.1] text-[#061b31]">
+            Clinical notes from our team.
           </h1>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function HealthHubPage() {
                   />
                 </div>
                 <div className="p-6 space-y-3">
-                  <span className="text-[11.5px] font-mono uppercase tracking-wider text-[#533afd]">
+                  <span className="text-[11.5px] eyebrow text-[#533afd]">
                     {art.category}
                   </span>
                   <h2 className="text-[19px] font-medium text-[#061b31] leading-snug">

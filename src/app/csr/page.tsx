@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import React from "react";
 import { SubpageShell, SubpageBottomCta } from "@/components/SubpageShell";
 import { ORBIT_BRAND, ORBIT_CSR_INITIATIVES } from "@/data/orbitMasterData";
@@ -19,14 +20,14 @@ export default function CsrPage() {
       <section id="philosophy" className="bg-[#f8fafd] border-b border-[#eef2f7]">
         <div className="stripe-guide-frame stripe-guide-rails px-4 py-[76px] sm:py-[96px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="text-[12.5px] font-mono uppercase tracking-wider text-[#f15822]">
-              Orbit Delivering Social Impact
+            <div className="text-[12.5px] eyebrow text-[#f15822]">
+              Social impact
             </div>
-            <h1 className="text-[34px] sm:text-[44px] font-normal leading-[1.1] tracking-[-0.022em] text-[#061b31]">
+            <h1 className="text-[38px] sm:text-[52px] font-normal leading-[1.1] tracking-[-0.03em] text-[#061b31]">
               We believe there is a Ray of Hope for everyone.
             </h1>
             <p className="text-[16px] text-[#50617a] leading-[1.58]">
-              &ldquo;{ORBIT_BRAND.csrMission}&rdquo; — Orbit is a research-based
+              &ldquo;{ORBIT_BRAND.csrMission}&rdquo; Orbit is a research-based
               pharmaceutical company whose mission is to improve the quality of
               human life by enabling people to do more, feel better, and live
               longer.
@@ -87,7 +88,7 @@ export default function CsrPage() {
           </div>
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-[28px] font-normal text-[#061b31]">
-              Five dedicated Woman Care &amp; Education programmes
+              Five women&apos;s care and education programmes
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {[
@@ -99,9 +100,10 @@ export default function CsrPage() {
               ].map((w) => (
                 <div
                   key={w}
-                  className="p-4 rounded-[8px] bg-white border border-[#e5edf5] text-[14px] font-medium text-[#061b31]"
+                  className="p-4 rounded-[10px] bg-white border border-[#e5edf5] text-[14px] font-medium text-[#061b31] flex gap-2"
                 >
-                  ✓ {w}
+                  <Check size={16} strokeWidth={2} className="text-[#533afd] shrink-0 mt-[2px]" />
+                  <span>{w}</span>
                 </div>
               ))}
             </div>

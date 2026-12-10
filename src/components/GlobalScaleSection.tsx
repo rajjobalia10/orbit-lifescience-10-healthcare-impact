@@ -4,15 +4,13 @@ import React, { useState, useEffect, useRef } from "react";
 import { getActiveEdition } from "@/data/siteEditions";
 
 const TIME_THEMES = [
-  { key: "night", label: "Night", bg: "linear-gradient(180deg, #0d1738 0%, #1d1c5e 48%, #3c35a8 100%)", ray: "rgba(204,216,255,0.78)", icon: "☾" },
-  { key: "sunrise", label: "Sunrise", bg: "linear-gradient(180deg, #1b1a4b 0%, #523886 52%, #c96f7b 100%)", ray: "rgba(255,214,185,0.78)", icon: "🌅" },
-  { key: "daytime", label: "Daytime", bg: "linear-gradient(180deg, #122859 0%, #264899 55%, #466ed6 100%)", ray: "rgba(215,232,255,0.82)", icon: "☀" },
+  { key: "night", label: "Night", bg: "linear-gradient(180deg, #0d1738 0%, #1d1c5e 48%, #3c35a8 100%)", ray: "rgba(204,216,255,0.55)" },
 ];
 
 export default function GlobalScaleSection() {
   const edition = getActiveEdition();
   const [activeStat, setActiveStat] = useState(0);
-  const [themeIdx, setThemeIdx] = useState(0);
+  const themeIdx = 0;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const currentTheme = TIME_THEMES[themeIdx];
@@ -106,7 +104,7 @@ export default function GlobalScaleSection() {
       style={{ background: currentTheme.bg }}
     >
       <div className="stripe-guide-frame stripe-guide-rails-dark pt-[96px] sm:pt-[120px] pb-[60px] px-4">
-        <h2 className="text-center text-[34px] sm:text-[46px] lg:text-[52px] font-light leading-[1.06] tracking-[-0.025em] text-white max-w-[740px] mx-auto">
+        <h2 className="text-center text-[34px] sm:text-[44px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-white max-w-[740px] mx-auto">
           {edition.scaleHeading}
         </h2>
       </div>
@@ -121,7 +119,7 @@ export default function GlobalScaleSection() {
                   key={`${st.value}-${idx}`}
                   type="button"
                   onClick={() => setActiveStat(idx)}
-                  className={`relative px-5 sm:px-8 py-9 sm:py-11 text-center transition-colors cursor-pointer ${
+                  className={`relative px-5 sm:px-8 py-9 sm:py-11 text-center transition-colors duration-200 cursor-pointer focus-visible:outline-offset-[-4px] ${
                     isSelected ? "text-white" : "text-[#839bc8] hover:text-white/85"
                   }`}
                 >
@@ -131,7 +129,7 @@ export default function GlobalScaleSection() {
                       <span className="pointer-events-none absolute bottom-0 inset-x-4 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent" />
                     </>
                   )}
-                  <div className="text-[34px] sm:text-[46px] lg:text-[50px] font-light leading-none tracking-[-0.025em] tabular-nums">
+                  <div className="text-[34px] sm:text-[46px] lg:text-[50px] font-light leading-none tracking-[-0.035em] tabular-nums">
                     {st.value}
                   </div>
                   <div className="mt-3 text-[13.5px] sm:text-[14.5px] leading-[1.4] max-w-[220px] mx-auto">
@@ -146,14 +144,6 @@ export default function GlobalScaleSection() {
 
       <div className="stripe-guide-frame stripe-guide-rails-dark relative h-[360px] sm:h-[440px]">
         <canvas ref={canvasRef} width={1232} height={440} className="w-full h-full block" />
-        <button
-          type="button"
-          aria-label="Switch lighting theme"
-          onClick={() => setThemeIdx((i) => (i + 1) % TIME_THEMES.length)}
-          className="absolute top-6 right-6 w-[36px] h-[36px] rounded-[6px] border border-white/30 bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center cursor-pointer"
-        >
-          {currentTheme.icon}
-        </button>
       </div>
     </section>
   );
